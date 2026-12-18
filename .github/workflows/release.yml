@@ -64,8 +64,8 @@ jobs:
           ls -l build/remanence-"$V"*.fwsc
           (cd build && sha256sum remanence-"$V"*.fwsc > SHA256SUMS)
 
-      - name: The latest build on the branch `build` (main only; the FM-1 package, replaced each time)
-        if: github.ref == 'refs/heads/main'
+      - name: The latest build on the branch `build` (main, or a run by hand; the FM-1 package, replaced each time)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         run: |
           V=$(sed -n 's/^VERSION = "\([^"]*\)".*/\1/p' tools/build.py)
           mkdir -p latest && cp build/remanence.fwsc "latest/remanence_$V.fwsc"
