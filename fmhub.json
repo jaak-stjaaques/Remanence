@@ -1,0 +1,12 @@
+{
+  "what": "A tape loop that falls apart, after William Basinski's Disintegration Loops. The FM-1 records itself (REC, a chord on one finger) onto one loop of tape kept only in memory (gone at power-off, up to 36 s), and every pass takes oxide off: the sound dulls, drops out in grains, thins and is gone. DECAY 30 s to an hour, holes that spread, RECOAT from bald stays bald to a full re-coat for what you record on top, PROTECT (SAVE) to stop the wear. On GLO the keys and octaves set the tape's speed as a varispeed, with motor inertia, flutter and hiss; what you play follows its key. Three sounds: ENSEMBLE strings and choir, HORN section, ORGAN drawbars.",
+  "kinds": [
+    "synth",
+    "experimental"
+  ],
+  "play": "https://joakimeriksson.github.io/fm1-emu/",
+  "cheat": "https://github.com/jaak-stjaaques/Remanence/blob/main/docs/OPERATOR-MANUAL.md",
+  "image": "docs/fmhub-card.png",
+  "color": "#CE7C4A",
+  "sounds": "presets"
+}
