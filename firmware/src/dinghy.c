@@ -848,7 +848,7 @@ static void draw_edit_pic(void)
             y = 0;
             for (uint32_t k = 0; k < 5u; k++) y += mul15(sinq(bph * harm_mul[k]), registration[r][k] * 768);
         } else {
-            int32_t x1 = pd_saw(&pa, ph), x2 = s == S_ENSEMBLE ? pd_reso(&pb, ph) : pd_saw(&pb, ph + 0x2000000u);
+            int32_t x1 = pd_saw(&pa, ph), x2 = s == S_ENSEMBLE ? pd_reso(&pb, ph) : pd_saw(&pb, ph + (1u << 25));
             y = x1 + mul15(x2 - x1, s == S_ENSEMBLE ? p3 : p3 >> 1);
         }
         y = mid - clampi(y, -32767, 32767) * (h / 2 - 1) / 32768;

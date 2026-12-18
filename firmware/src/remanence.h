@@ -179,7 +179,7 @@ static void voice_note_on(uint16_t id, int32_t pitch)
     for (uint32_t i = 0; i < NV; i++) {         /* the same note again, else a silent voice, else the quietest oldest */
         voice_t *v = &vo[i];
         if (v->id == id && (v->gate || v->env)) { best = i; break; }
-        uint32_t score = v->gate ? 0x10000u - (uint32_t)(v->env >> 1) + (v_clock - v->age) / 64u
+        uint32_t score = v->gate ? 65536u - (uint32_t)(v->env >> 1) + (v_clock - v->age) / 64u
                                  : 0x40000000u - (uint32_t)v->env;
         if (score > best_score) { best_score = score; best = i; }
     }
