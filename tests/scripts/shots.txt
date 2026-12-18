@@ -1,0 +1,65 @@
+# The screenshots of docs/screenshots and the hub card: tests/run_host.sh tests/scripts/shots.txt (REMANENCE)
+# boot 900, home 30000, edit 31000, env 31600, fx 32200, lfo 32900, arp 34400, tape 36300, glo 37300, glo 2 37900,
+# protected 39000, recording 3000
+# buttons: 0 OCT- 1 OCT+ 2 FX 3 SEL 4 ENV 5 LFO 6 EDIT 7 GLO 8 HOME 9 SAVE 10 ARP 11 SEQ 12 PLAY 13 REC
+# encoders: 0 SELECT 1 ALGORITHM 2..5 KNOB1..4 6 PRESETS
+# keys: bit 0 = F3; C4 = bit 7, E4 bit 11, G4 bit 14, A4 bit 16, C5 bit 19
+900 shot
+# chords on, REC: the first take (a chord on C, then on A, then on F)
+1500 btn 3
+1600 btn 13
+1800 keys 0x80
+3000 shot
+3600 keys 0
+3700 keys 0x10000
+5600 keys 0
+5700 keys 0x1
+7800 keys 0
+8000 btn 13
+# DECAY 1 minute: the tape wears while we look round
+8200 enc 4 -42
+# on top: a high melody, one note a key, with REC again
+12000 btn 3
+12100 btn 13
+12300 keys 0x80000
+12900 keys 0
+13000 keys 0x200000
+13600 keys 0
+13700 keys 0x4000
+14400 keys 0
+14500 btn 13
+14600 btn 3
+30000 shot
+30100 btn 6
+31000 shot
+31100 btn 4
+31600 shot
+31700 btn 2
+32100 enc 5 20
+32200 shot
+32300 btn 5
+32400 btn 5
+32500 enc 4 10
+32900 shot
+33000 btn 10
+33100 btn 10
+33200 keys 0x80
+34400 shot
+34500 keys 0
+34600 btn 10
+34700 btn 10
+34800 btn 11
+36300 shot
+36400 btn 7
+36500 keys 0x800
+36600 keys 0
+36700 btn 0
+37300 shot
+37400 btn 7
+37900 shot
+38000 btn 7
+38100 btn 1
+38200 btn 9
+38300 btn 8
+39000 shot
+40000 end
