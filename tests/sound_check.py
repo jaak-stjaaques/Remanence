@@ -10,6 +10,7 @@
   PROTECT   the same, PROTECT (SAVE) at once: it keeps its level
   ON TOP    a low note recorded, then a high one on top (REC again): both are on the tape afterwards
   BALD      RECOAT 0 (bald stays bald): a tape worn bald keeps nothing new; RECOAT 100: the new note sticks
+  MONITOR   while recording on top, the voices are heard only through the tape: on bald tape, not at all
   ERASE     hold REC: the tape is silent
   MOTOR     PLAY: the motor winds down, the tape falls silent; PLAY: it plays again
   VARISPEED the GLO page's C5 key: the tape an octave up (its note twice the frequency); OCT-: back where it was
@@ -123,9 +124,12 @@ def main():
         ls = take(F3, extra=[f"3300 enc {K3} -50"])          # DECAY 30 s: worn bald in a minute and a half
         ls += [f"3400 btn {SEQ}"] + ([f"3500 enc {K2} 50"] if recoat else [])
         ls += [f"95000 btn {REC}", f"95100 keys {G5:#x}", f"98000 keys 0", f"98100 btn {REC}", f"98200 btn {SAVE}"]
-        return tone_level(seg(run(f"bald{recoat}", ls, 103000), 101, 101.5), 784.0)
-    b0, b1 = bald(0), bald(1)
+        x = run(f"bald{recoat}", ls, 103000)
+        return tone_level(seg(x, 101, 101.5), 784.0), tone_level(seg(x, 96, 96.5), 784.0)
+    (b0, m0), (b1, m1) = bald(0), bald(1)
     check("BALD", b0 < 15 and b1 > 40, f"a new note on bald tape: {b0:.0f} (RECOAT 0), {b1:.0f} (RECOAT 100)")
+    check("MONITOR", m0 < 15 and m1 > 40, f"while it records on top, heard through the tape only: {m0:.0f} on bald tape, "
+                                          f"{m1:.0f} re-coated")
 
     x = run("erase", take() + [f"5000 btndown {REC}", f"6500 btnup {REC}"], 13000)
     check("ERASE", rms(seg(x, 11, 13)) < 5, f"RMS {rms(seg(x, 11, 13)):.0f} once the reverb has died away")

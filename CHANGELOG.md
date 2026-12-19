@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.2
+
+- **Recording on top, heard through the tape**: while REC records on top of a loop, the clean sound is gone; you hear
+  what you play as the tape keeps it, as worn as the part of the loop it lands on (on bald tape with RECOAT 0: nothing).
+  What you hear as you record is what plays back. The first take and playing with REC off are still clean.
+- **VOLUME** for each sound (EDIT, knob 4): play quieter than what is on the tape. It replaces the CHORD on EDIT's knob
+  4; the chord is still on SELECT and on SEL + F, G, A, B. PRESETS leaves the VOLUMEs as they are.
+- EDIT: the chord's notes stand one under the other (a SEVENTH's four no longer overlap).
+- GLO: a piece of tape runs between the two reels, round two guides and over the head, its marks moving with it.
+
 ## 0.0.1
 
 The first REMANENCE, on Dinghy (taken from ORRERY 0.0.2's platform and pages): the FM-1 records itself onto one loop of

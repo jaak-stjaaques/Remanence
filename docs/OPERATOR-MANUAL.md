@@ -47,7 +47,7 @@ it**: *The Disintegration Loops*. REMANENCE does that with the FM-1's own sound.
 | Button | What it does |
 | --- | --- |
 | **HOME** | SOUND, TONE, DECAY, SPACE. The picture: the tape ring, the tape in words. |
-| **EDIT** | The SOUND's page: TONE and its two own, CHORD. |
+| **EDIT** | The SOUND's page: TONE and its two own, its VOLUME. |
 | **ENV** | ATTACK, DECAY, SUSTAIN, RELEASE: the voices as you play them. |
 | **FX** | ROOM, SPACE, ECHO TIME, ECHO: after the tape. |
 | **LFO** | TARGET, RATE, DEPTH, SHAPE. LFO again: on / off. |
@@ -91,9 +91,10 @@ plays, grey-blue when protected, a red dot while it records) and the output leve
 
 ## EDIT: the sound
 
-<p align="center"><img src="screenshots/edit.png" width="320" alt="EDIT ENSEMBLE: its wave, and the chord a finger plays: TRIAD C4 E4 G4; TONE 46%, ENSEMBLE 60%, VOICES 24%, CHORD TRIAD"></p>
+<p align="center"><img src="screenshots/edit.png" width="320" alt="EDIT ENSEMBLE: its wave, and the chord a finger plays: TRIAD C4 E4 G4, one under the other; TONE 46%, ENSEMBLE 60%, VOICES 24%, VOLUME 100%"></p>
 
-On the left, the sound's wave as it sounds now; on the right, the chord one finger plays (on C).
+On the left, the sound's wave as it sounds now; on the right, the chord one finger plays (on C), its notes one under
+the other, the lowest at the bottom.
 
 **ENSEMBLE**: a string and choir machine, as in the seventies: a bent saw, each voice a little out of tune with the
 others, through a three-way ensemble chorus.
@@ -111,7 +112,11 @@ others, through a three-way ensemble chorus.
 - **VIBRATO**: the chorus as an organ's vibrato scanner.
 - **PERCUSSION**: a quick ping on the 2 2/3' at every note.
 
-**CHORD** (also SELECT, or hold SEL and press F, G, A or B): what one finger plays while chords are on (SEL).
+**VOLUME** (knob 4, for each sound): how loud the voices are, from silent to full (100%). Turn it down to record
+something on top that stays under what is on the tape already. The tape keeps what you recorded at the level you
+recorded it; VOLUME only changes what you play from now on. PRESETS leaves it as it is.
+
+**The CHORD** (SELECT, or hold SEL and press F, G, A or B): what one finger plays while chords are on (SEL).
 - **TRIAD**: three notes, every other note of the scale from the one you play.
 - **SEVENTH**: four: richer.
 - **OPEN**: the root an octave down, the fifth, the third an octave up: wide, like an orchestra.
@@ -173,7 +178,10 @@ is; the line is the head (red while recording). Above: what the tape is doing, i
 - On an **empty tape**, **REC** starts the tape (and the motor) and records what you play from the first moment.
   **REC** again closes the loop there. If you play on to the end of the tape, it closes by itself. Where the ends meet
   there is a tiny dip, as at a tape splice.
-- Once there is a loop, **REC** records **on top** of it, round and round, until REC again.
+- Once there is a loop, **REC** records **on top** of it, round and round, until REC again. **While it records on top
+  you do not hear yourself clean**: you hear what you play through the tape, as the tape keeps it, as worn as the part
+  of the loop it lands on (on a bald patch, with RECOAT at 0, not at all). So what you hear as you record is what will
+  play back. On an empty tape (the first take) and with REC off, you hear yourself clean.
 - **Hold REC** (over a second): the tape is **erased**. The next REC starts a new one.
 
 **The tape**:
@@ -200,7 +208,7 @@ power-off too.
 
 ## GLO: the tape's key and speed
 
-<p align="center"><img src="screenshots/glo.png" width="320" alt="GLO TAPE KEY: E, +4 SEMITONES, OCTAVE -1, TAPE 0.63 X, MAJOR, two reels; SCALE MAJOR, MOTOR 227 MS, FLUTTER 20%, HISS OFF"></p>
+<p align="center"><img src="screenshots/glo.png" width="320" alt="GLO TAPE KEY: E, +4 SEMITONES, OCTAVE -1, TAPE 0.63 X, MAJOR, two reels and the tape between them over the head; SCALE MAJOR, MOTOR 227 MS, FLUTTER 20%, HISS OFF"></p>
 
 On the GLO page **the keys play no notes: they set the tape's speed**, as a tape machine's varispeed, so pitch and
 time move together.
@@ -216,7 +224,7 @@ time move together.
   other way round: the oldest tape-music trick.
 
 The picture: the tape's key, how many semitones and octaves, the tape's speed (**TAPE 0.63 X**), the scale, and two
-reels turning as fast as the tape runs.
+reels turning as fast as the tape runs, the tape running between them over the head (once there is a tape).
 
 - **SCALE**: 49 scales: the classics (MAJOR, MINOR, the pentatonics), the modes, ragas, Japanese, just intonation...
   Every key and every chord is in it.
@@ -243,8 +251,8 @@ at 72 BPM, A = 440, OMNI, AUTO.
 | **SLOW SECTION** | ENSEMBLE, SEVENTH chords, a slow attack, swelling with the LFO. |
 | **LAST BROADCAST** | HORN, SUS chords, the tape wowing with the LFO, a lot of space. |
 
-PRESETS changes the sound only: the tape, its DECAY, RECOAT, WEAR, LENGTH and GLO's MOTOR, FLUTTER, HISS stay as they
-are. The CHORD comes with a sound, but chords are on or off by SEL.
+PRESETS changes the sound only: the tape, its DECAY, RECOAT, WEAR, LENGTH, GLO's MOTOR, FLUTTER, HISS and the sounds'
+VOLUMEs stay as they are. The CHORD comes with a sound, but chords are on or off by SEL.
 
 ## Safe for your ears
 

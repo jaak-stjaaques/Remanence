@@ -104,6 +104,7 @@ static const uint8_t registration[REGISTRATIONS][5] = {
 
 static volatile uint32_t sound = S_ENSEMBLE;
 static volatile int32_t tone_q15 = 16000, p2_q15 = 16000, p3_q15 = 8000;   /* the sound's TONE and its other two */
+static volatile int32_t voices_q15 = Q15;       /* the sound's VOLUME */
 static volatile int32_t atk_step = 400, dec_fall = 16700000, sus_q15 = 26000, rel_fall = 16740000;   /* ENV */
 static volatile uint32_t lfo_inc, lfo_on_now;
 static volatile int32_t lfo_depth_q15, lfo_target, lfo_shape;
@@ -501,7 +502,8 @@ static inline int32_t tape_frame(int32_t in, uint32_t inc, int32_t in_k, int32_t
                 if (hd >= L) { hd = 0; passes++; }
                 if ((hd & ((1u << SLICE_SH) - 1u)) == 0) wear_slice(slice_of(hd));
             }
-            if (!taking && L && (steps <= 2u || k == 0u || k == steps >> 1)) { sum += tape_read(hd); heard++; }   /* (fast: two of what passes) */
+            /* the playback head: right behind the record head, so what is recorded on top is heard as the tape keeps it */
+            if (!taking && L && (steps <= 2u || k == 0u || k == steps >> 1)) { sum += tape_read(i < L ? i : 0u); heard++; }   /* (fast: two of what passes) */
         }
         if (taking || !L) { t_prev = t_cur = 0; }
         else {
@@ -524,6 +526,7 @@ static inline int32_t tape_frame(int32_t in, uint32_t inc, int32_t in_k, int32_t
 #define LIM_T 12500                             /* the limiter's threshold */
 #define KNEE 13500                              /* clean below; above it a soft shoulder up to 16000 */
 static int32_t out_dc[2], lim_env, lim_g = Q15;
+static int32_t live_g = Q15;                    /* the clean voices in the output (none while recording on top) */
 static const uint8_t harm_mul[5] = {1, 2, 4, 6, 8};   /* the ORGAN's drawbars, in half the 8' pitch: 16' 8' 4' 2 2/3' 2' */
 
 static void remanence_block(int32_t *out, uint32_t frames)
@@ -661,6 +664,8 @@ static void remanence_block(int32_t *out, uint32_t frames)
         uint32_t elen = (uint32_t)clampi(echo_len, 64, (int32_t)ECHO_N - 4);
         int32_t efb = echo_fb_q15, emix = echo_mix_q15;
         int32_t tlev = 0;
+        int32_t mix_now = mul15(MIX_Q15, voices_q15);
+        int32_t live_to = rec_arm && !protect && loop_len && !taking && motor_on ? 0 : Q15;
 
         for (uint32_t s = 0; s < n; s++) {
             /* the voices, mono */
@@ -688,7 +693,7 @@ static void remanence_block(int32_t *out, uint32_t frames)
                 breath_lp += (nz - breath_lp) >> 1;
                 sum += mul15(mul15(breath_lp, breath >> 2), mul15(p2, 7000));
             }
-            int32_t dry = mul15(sum, MIX_Q15);
+            int32_t dry = mul15(sum, mix_now);
             /* the ensemble chorus: three taps, a third of a turn apart (left, middle, right) */
             ch_buf[ch_w & (CH_N - 1u)] = (int16_t)clampi(dry, -32767, 32767);
             uint32_t fs_ = s * 4096u;          /* (the taps glide across the block, from its start to the next's) */
@@ -706,7 +711,9 @@ static void remanence_block(int32_t *out, uint32_t frames)
             }
             int32_t ta = tp < 0 ? -tp : tp;
             if (ta > tlev) tlev = ta;
-            int32_t dlv = lv_l + tp, drv = lv_r + tp;
+            /* recording on top: the voices are heard only through the tape (as it keeps them), not clean */
+            live_g += (live_to - live_g) >> 8;
+            int32_t dlv = mul15(lv_l, live_g) + tp, drv = mul15(lv_r, live_g) + tp;
             int32_t mono = (dlv + drv) >> 1;
             /* the reverb */
             int32_t rin = mono >> 2, racc = 0;

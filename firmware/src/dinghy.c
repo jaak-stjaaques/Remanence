@@ -107,7 +107,8 @@ static int32_t lowest_note(void) { return 53 + 12 * set.octave; }   /* F3 (the l
 /* ---------------------------------------------------------------------------------------------- the sound
  * Every setting of a sound is one byte in pat.v[]. */
 enum {
-    PR_SOUND = 0, PR_EP, PR_CHORD = PR_EP + 3 * SOUNDS,   /* PR_EP: each SOUND's TONE and its two own (3 a SOUND) */
+    PR_SOUND = 0, PR_EP, PR_VOL = PR_EP + 3 * SOUNDS,     /* PR_EP: each SOUND's TONE and its two own (3 a SOUND) */
+    PR_CHORD = PR_VOL + SOUNDS,                 /* PR_VOL: each SOUND's VOLUME */
     PR_ATK, PR_DEC, PR_SUS, PR_REL,
     PR_ROOM, PR_SPACE, PR_ECHO_TIME, PR_ECHO,
     PR_LFO_TGT, PR_LFO_RATE, PR_LFO_DEPTH, PR_LFO_SHAPE, PR_LFO_ON,
@@ -187,6 +188,7 @@ static void defaults_into(patch_t *p)
     p->v[EPX(0, 0)] = 46; p->v[EPX(0, 1)] = 60; p->v[EPX(0, 2)] = 24;
     p->v[EPX(1, 0)] = 50; p->v[EPX(1, 1)] = 40; p->v[EPX(1, 2)] = 50;
     p->v[EPX(2, 0)] = 50; p->v[EPX(2, 1)] = 40; p->v[EPX(2, 2)] = 30;
+    for (uint32_t s = 0; s < SOUNDS; s++) p->v[PR_VOL + s] = 100;
     p->v[PR_CHORD] = CH_TRIAD;
     p->v[PR_ATK] = 40; p->v[PR_DEC] = 50; p->v[PR_SUS] = 80; p->v[PR_REL] = 56;
     p->v[PR_ROOM] = 76; p->v[PR_SPACE] = 50; p->v[PR_ECHO_TIME] = 4; p->v[PR_ECHO] = 0;
@@ -209,7 +211,10 @@ static void preset_load(uint8_t p, uint8_t keep_tape)
     preset = (uint8_t)(p % FACTORY);
     patch_t next;
     factory_patch(preset, &next);
-    if (keep_tape) for (uint32_t k = PR_TAPE_FIRST; k < NPARAM; k++) next.v[k] = pat.v[k];
+    if (keep_tape) {                            /* (the tape, GLO's and the VOLUMEs stay as they are) */
+        for (uint32_t k = PR_TAPE_FIRST; k < NPARAM; k++) next.v[k] = pat.v[k];
+        for (uint32_t k = PR_VOL; k < PR_VOL + SOUNDS; k++) next.v[k] = pat.v[k];
+    }
     pat = next;
 }
 
@@ -301,6 +306,7 @@ static void sound_publish(void)
     tone_q15 = pat.v[EPX(s, 0)] * 327;
     p2_q15 = pat.v[EPX(s, 1)] * 327;
     p3_q15 = pat.v[EPX(s, 2)] * 327;
+    voices_q15 = pat.v[PR_VOL + s] * 327;
     atk_step = (int32_t)(32767u / blocks_of(time_ms[atk_index()]));
     if (!atk_step) atk_step = 1;
     dec_fall = (int32_t)fall_q24[dec_index()];
@@ -665,6 +671,7 @@ static const char *param_label(uint8_t id)
     switch (id) {
     case PR_SOUND: return "SOUND";
     case PR_CHORD: return "CHORD";
+    case PR_VOL: case PR_VOL + 1: case PR_VOL + 2: return "VOLUME";
     case PR_ATK: return "ATTACK";
     case PR_DEC: return "DECAY";
     case PR_SUS: return "SUSTAIN";
@@ -863,10 +870,9 @@ static void draw_edit_pic(void)
         int32_t keep = chord_center;
         uint32_t n = chord_of(60, p);
         chord_center = keep;
-        int32_t lo = p[0], hi = p[0];
-        for (uint32_t i = 1; i < n; i++) { if (p[i] < lo) lo = p[i]; if (p[i] > hi) hi = p[i]; }
-        for (uint32_t i = 0; i < n; i++) {
-            int32_t y = PIC_H - 8 - (hi > lo ? (p[i] - lo) * (PIC_H - 30) / (hi - lo) : (PIC_H - 30) / 2);
+        for (uint32_t i = 1; i < n; i++) { int32_t t = p[i], j = (int32_t)i - 1; while (j >= 0 && p[j] > t) { p[j + 1] = p[j]; j--; } p[j + 1] = t; }
+        for (uint32_t i = 0; i < n; i++) {     /* (a row each, the lowest at the bottom: they never overlap) */
+            int32_t y = PIC_H - 7 - (int32_t)i * 12;
             char b[8];
             put_note(b, p[i]);
             cv_disc(cx + 4, y, 3, C_OXIDE);
@@ -880,7 +886,7 @@ static void draw_edit_rows(void)
 {
     uint32_t s = pat.v[PR_SOUND] % SOUNDS;
     for (uint32_t k = 0; k < 3u; k++) param_row(k, (uint8_t)EPX(s, k), C_INK);
-    param_row(3, PR_CHORD, set.chords ? C_OXIDE : C_OFF);
+    param_row(3, (uint8_t)(PR_VOL + s), C_INK);
 }
 
 /* --- ENV: a note held for two seconds, then let go */
@@ -1061,6 +1067,18 @@ static void draw_glo_pic(void)
     put_str(put_speed(put_str(b, "TAPE "), speed_st_pub), "");
     cv_text(0, 38, &UI_SMALL, b, C_INK, C_BG);
     cv_text(0, 52, &UI_SMALL, scales[scale_now.scale].name, C_OFF, C_BG);
+    /* the tape between them: off the left reel's pack, round a guide, over the head, round a guide, onto the right */
+    if (loop_len || taking) {
+        static const int8_t path[5][2] = {{-7, 6}, {-14, 24}, {23, 24}, {60, 24}, {54, 10}};   /* (from the left reel's centre) */
+        for (int32_t k = 0; k + 1 < 5; k++)
+            for (int32_t w = 0; w < 2; w++)
+                cv_line(140 + path[k][0], 34 + path[k][1] + w, 140 + path[k + 1][0], 34 + path[k + 1][1] + w, C_RUST);
+        uint32_t ph = reel_angle >> 27;         /* (marks on the tape, moving as it runs) */
+        for (int32_t x = 126 + (int32_t)(ph % 6u); x < 200; x += 6) cv_pset(x, 58, C_OXIDE);
+        cv_rect(160, 59, 7, 4, C_INK);          /* the head */
+        cv_disc(126, 58, 2, C_OFF);             /* the guides */
+        cv_disc(200, 58, 2, C_OFF);
+    }
     /* two reels, turning as fast as the tape runs */
     for (int32_t r = 0; r < 2; r++) {
         int32_t cx = 140 + r * 46, cy = 34, rad = 19;
@@ -1122,7 +1140,7 @@ static int8_t knob_param(uint8_t page, uint32_t k)   /* the setting a knob turns
     switch (page) {
     case P_HOME: { static const uint8_t h[4] = {PR_SOUND, 0, PR_DECAY, PR_SPACE}; return (int8_t)(k == 1u ? EPX(pat.v[PR_SOUND] % SOUNDS, 0) : h[k]); }
     case P_FX: return (int8_t)(PR_ROOM + k);
-    case P_EDIT: return (int8_t)(k == 3u ? PR_CHORD : EPX(pat.v[PR_SOUND] % SOUNDS, k));
+    case P_EDIT: return (int8_t)(k == 3u ? PR_VOL + pat.v[PR_SOUND] % SOUNDS : EPX(pat.v[PR_SOUND] % SOUNDS, k));
     case P_ENV: return (int8_t)(PR_ATK + k);
     case P_LFO: return (int8_t)(PR_LFO_TGT + k);
     case P_ARP: return (int8_t)(PR_ARP_PAT + k);

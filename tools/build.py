@@ -63,7 +63,7 @@ SCREEN_NAME = "REMANENCE"              # the update loader's screen (FM-1, ldr_s
 SCREEN_COLOUR = 0xCBE9              # the oxide, #CE7C4A
 FM1_PRODUCT = "FM-1_736218"         # REMANENCE keeps this identity across releases
 PRODUCT = FM1_PRODUCT
-VERSION = "0.0.1"                   # APP_VER (a release build: --release X.Y)
+VERSION = "0.0.2"                   # APP_VER (a release build: --release X.Y)
 # REMANENCE's versions count up in the last place: 0.0.1, 0.0.2 ... The `build` branch keeps remanence_VERSION.fwsc.
 
 
