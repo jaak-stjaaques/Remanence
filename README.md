@@ -23,15 +23,16 @@ you play on top falls apart with it. Nothing is kept: **the tape lives in the FM
 - **It wears like tape**: each pass takes a little coating off; weak spots go first, **holes spread** into their
   neighbours, the sound **dulls**, **drops out in grains** and loses bits. **DECAY** sets how long a tape lasts: 30 s to
   an hour. **WEAR**: REAL (fast tape wears fast) or FIXED.
-- **On top**: REC again records over the loop. **RECOAT** chooses what that means: **bald stays bald** (new sound only
-  sticks where coating is left) up to a **full re-coat** (the head lays fresh tape as it records).
+- **On top**: REC again records over the loop, and you hear it through the tape, as worn as it will play back.
+  **RECOAT** chooses what that means: **bald stays bald** (new sound only sticks where coating is left) up to a **full
+  re-coat** (the head lays fresh tape as it records).
 - **PROTECT** (SAVE): the tape stops wearing and cannot be recorded on, until SAVE again. **Hold REC**: erase.
 - **Tape speed on the keys**: on the GLO page the keys set **the tape's key** and OCT−/OCT+ its **octave** (1/32 to
   8 times as fast): pitch and time together, as a varispeed, through the **MOTOR**'s inertia, with **FLUTTER** and
   **HISS**. **PLAY** stops the motor (it winds down) and starts it again. What you play follows the tape's key.
 - **Three sounds**: **ENSEMBLE** (a string and choir machine), **HORN** (a soft brass section that swells), **ORGAN**
-  (five drawbars, a percussion, a vibrato scanner). **Chords on one finger** (SEL): TRIAD, SEVENTH, OPEN, SUS, always
-  in the scale, moving smoothly from one to the next.
+  (five drawbars, a percussion, a vibrato scanner), each with its own VOLUME. **Chords on one finger** (SEL): TRIAD,
+  SEVENTH, OPEN, SUS, always in the scale, moving smoothly from one to the next.
 - A reverb and a tempo echo **after the tape** (they never wear), ENV, LFO (VIBRATO, TONE, SWELL, TAPE WOW), the ARP
   (LATCH: hold ARP; a latched ARP follows the tape's key), 49 scales, 8 sounds. Every button does what it says; one
   page each.
@@ -39,8 +40,8 @@ you play on top falls apart with it. Nothing is kept: **the tape lives in the FM
 
 [Read the operator manual](docs/OPERATOR-MANUAL.md) · [Credits and licenses](LICENSING.md) · [Changelog](CHANGELOG.md)
 
-**Version 0.0.1** builds as `remanence_0.0.1.fwsc` (on the `build` branch; a tagged release:
-`remanence-0.0.1.fwsc`). The host tests and the sound check pass.
+**Version 0.0.2** builds as `remanence_0.0.2.fwsc` (on the `build` branch; a tagged release:
+`remanence-0.0.2.fwsc`). The host tests and the sound check pass.
 
 ## Build
 
